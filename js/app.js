@@ -29,15 +29,48 @@
   const btn = (action) => ui.hud.querySelector(`[data-action="${action}"]`);
 
   /* ---------- 1. Começar (o toque do utilizador desbloqueia câmara e som) ---------- */
+  const hintText = ui.hint.querySelector('p');
+
+  function showError(msg) {
+    show(ui.intro);
+    hide(ui.hint);
+    let box = document.getElementById('start-error');
+    if (!box) {
+      box = document.createElement('p');
+      box.id = 'start-error';
+      box.style.cssText = 'margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(255,80,80,.18);color:#ffd6d6;line-height:1.45;font-size:14px';
+      $('#btn-start').after(box);
+    }
+    box.innerHTML = msg;
+  }
+
+  // Avisos do MindAR: câmara pronta ou erro
+  scene.addEventListener('arReady', () => { hintText.textContent = 'Aponta para um cartão'; });
+  scene.addEventListener('arError', () => {
+    showError('<strong>A câmara não abriu.</strong><br>' +
+      '• Abre o link no <b>Safari</b> (não dentro do WhatsApp/Instagram).<br>' +
+      '• No Safari, toca em <b>aA</b> (barra do endereço) → <b>Definições do site</b> → <b>Câmara: Permitir</b>.<br>' +
+      '• Fecha o separador, abre de novo e carrega em Começar.');
+  });
+
   $('#btn-start').addEventListener('click', async () => {
+    // Sem acesso à câmara neste browser (ex.: browser dentro de outra app) ou sem https
+    if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showError('<strong>Este browser não deixa usar a câmara.</strong><br>' +
+        'Copia o link e abre-o diretamente no <b>Safari</b> (ou no Chrome), com <b>https://</b> no início.');
+      return;
+    }
     hide(ui.intro);
     show(ui.hint);
-    const sys = scene.systems['mindar-image-system'];
+    hintText.textContent = 'A carregar…';
     try {
-      await sys.start();
+      // espera que a cena (modelos 3D) acabe de carregar antes de ligar a câmara
+      if (!scene.hasLoaded) await new Promise((r) => scene.addEventListener('loaded', r, { once: true }));
+      hintText.textContent = 'A abrir a câmara…';
+      scene.systems['mindar-image-system'].start();
     } catch (e) {
-      alert('Não foi possível aceder à câmara. Confirma as permissões e se o site abre em https.');
       console.error(e);
+      showError('<strong>Ocorreu um erro ao iniciar.</strong><br>Recarrega a página e tenta outra vez.<br><small>' + (e && e.message) + '</small>');
     }
   });
 
@@ -93,7 +126,7 @@
     return state.current ? document.getElementById(PLANETS[state.current].som) : null;
   }
   function stopSound() {
-    document.querySelectorAll('a-assets audio').forEach((a) => { a.pause(); });
+    document.querySelectorAll('audio.planet-sound').forEach((a) => { a.pause(); });
     state.playing = false;
     btn('sound').innerHTML = '<span>🔊</span>Som';
     btn('sound').classList.remove('is-on');
