@@ -1,0 +1,104 @@
+:root {
+  --bg: #0b0d22;
+  --panel: rgba(12, 14, 36, 0.88);
+  --text: #f2f3ff;
+  --muted: #a9adcf;
+  --accent: #8fa8ff;
+  --radius: 18px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { background: #000; }
+html, body { width: 100%; height: 100%; overflow: hidden; color: var(--text); }
+body { background: transparent; }
+.hidden { display: none !important; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 64px; padding: 8px 4px;
+  font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.1; color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform .12s, background .2s;
+}
+.btn span { font-size: 22px; }
+.btn:active { transform: scale(0.94); }
+.btn.is-on { background: var(--accent); color: #0b0d22; border-color: transparent; }
+.btn--big {
+  width: 100%; min-height: 56px; margin-top: 24px; font-size: 18px;
+  background: linear-gradient(135deg, #6f8cff, #b06bff); border: 0;
+}
+
+/* ---------- Ecrã inicial ---------- */
+.intro {
+  position: fixed; inset: 0; z-index: 30;
+  display: grid; place-items: center; padding: 24px;
+  background: radial-gradient(circle at 30% 20%, #2a2266 0%, var(--bg) 60%);
+}
+.intro__box { max-width: 380px; }
+.intro__eyebrow { color: #b8a6ff; text-transform: uppercase; letter-spacing: .15em; font-size: 12px; font-weight: 700; }
+.intro h1 { font-size: 40px; line-height: 1.05; margin: 8px 0 16px; }
+.intro p { color: var(--muted); line-height: 1.5; }
+.intro__steps { margin: 20px 0 0; padding-left: 20px; color: var(--muted); line-height: 1.9; }
+
+/* ---------- Dica de procura ---------- */
+.scan-hint {
+  position: fixed; inset: 0; z-index: 10; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+}
+.scan-hint__frame {
+  width: 58vw; max-width: 260px; aspect-ratio: 8 / 11;
+  border: 3px dashed rgba(255, 255, 255, 0.85); border-radius: 16px;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+.scan-hint p { background: rgba(0, 0, 0, .55); padding: 8px 16px; border-radius: 99px; font-weight: 600; }
+@keyframes pulse { 50% { transform: scale(1.05); opacity: .6; } }
+
+/* ---------- Painel de botões ---------- */
+.hud {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 20; padding: 14px; border-radius: var(--radius);
+  background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-top: 3px solid var(--accent);
+  animation: up .3s ease-out;
+}
+.hud__head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.hud__num { color: var(--accent); font-weight: 800; }
+.hud__head h2 { font-size: 22px; }
+.hud__buttons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+@keyframes up { from { transform: translateY(30px); opacity: 0; } }
+
+/* ---------- Painéis (ficha e peso) ---------- */
+.panel {
+  position: fixed; left: 12px; right: 12px; top: calc(12px + env(safe-area-inset-top));
+  max-height: calc(100% - 200px); overflow-y: auto;
+  z-index: 25; padding: 18px; border-radius: var(--radius);
+  background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-left: 4px solid var(--accent);
+  animation: up .3s ease-out;
+}
+.panel h3 { font-size: 20px; margin-bottom: 12px; padding-right: 40px; }
+.panel__close {
+  position: absolute; top: 10px; right: 10px; width: 40px; height: 40px;
+  border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: var(--text); font-size: 18px;
+}
+.panel__img { width: 100%; border-radius: 10px; display: block; }
+.panel__caption { font-size: 12px; color: var(--muted); margin: 6px 0 12px; }
+.facts { list-style: none; padding: 0; }
+.facts li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, .08); font-size: 14px; }
+.facts span { color: var(--muted); }
+.curio { margin-top: 12px; line-height: 1.5; font-size: 14px; }
+
+.panel label { display: block; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+.panel input {
+  width: 100%; font-size: 22px; padding: 10px 14px; border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .06); color: var(--text);
+}
+.weight-result { font-size: 40px; font-weight: 800; color: var(--accent); margin-top: 14px; }
+
+/* Esconde a UI própria do MindAR */
+.mindar-ui-overlay { display: none !important; }

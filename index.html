@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Sistema Solar de Bolso — RA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="libs/aframe.min.js"></script>
+  <script src="libs/mindar-image-aframe.prod.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+</head>
+<body>
+
+  <!-- ===== Ecrã inicial ===== -->
+  <section id="intro" class="intro">
+    <div class="intro__box">
+      <p class="intro__eyebrow">Realidade Aumentada</p>
+      <h1>Sistema Solar<br>de Bolso</h1>
+      <p>Aponta a câmara para um dos cartões dos planetas e descobre o que ele esconde.</p>
+      <ol class="intro__steps">
+        <li>Permite o acesso à câmara</li>
+        <li>Aponta para o cartão da Terra, de Marte ou de Saturno</li>
+        <li>Usa os botões para explorar</li>
+      </ol>
+      <button id="btn-start" class="btn btn--big">Começar</button>
+    </div>
+  </section>
+
+  <!-- ===== Dica enquanto procura ===== -->
+  <div id="scan-hint" class="scan-hint hidden">
+    <div class="scan-hint__frame"></div>
+    <p>Aponta para um cartão</p>
+  </div>
+
+  <!-- ===== Painel de controlo (aparece quando um cartão é reconhecido) ===== -->
+  <section id="hud" class="hud hidden" aria-live="polite">
+    <header class="hud__head">
+      <span id="hud-num" class="hud__num">03</span>
+      <h2 id="hud-title">Terra</h2>
+    </header>
+    <div class="hud__buttons">
+      <button class="btn" data-action="rotate"><span>⏸</span>Rodar</button>
+      <button class="btn" data-action="info"><span>ℹ️</span>Ficha</button>
+      <button class="btn" data-action="sound"><span>🔊</span>Som</button>
+      <button class="btn" data-action="weight"><span>⚖️</span>Peso</button>
+      <button class="btn" data-action="compare"><span>📏</span>Escala</button>
+    </div>
+  </section>
+
+  <!-- ===== Ficha do planeta ===== -->
+  <section id="panel-info" class="panel hidden">
+    <button class="panel__close" data-close>✕</button>
+    <h3 id="info-title">Terra</h3>
+    <img id="info-img" class="panel__img" alt="Mapa da superfície do planeta">
+    <p class="panel__caption">Mapa da superfície (projeção planificada)</p>
+    <ul id="info-facts" class="facts"></ul>
+    <p id="info-curio" class="curio"></p>
+  </section>
+
+  <!-- ===== Calculadora de peso ===== -->
+  <section id="panel-weight" class="panel hidden">
+    <button class="panel__close" data-close>✕</button>
+    <h3>Quanto pesavas lá?</h3>
+    <label for="kg">O teu peso na Terra (kg)</label>
+    <input id="kg" type="number" inputmode="decimal" min="1" max="300" value="55">
+    <p class="weight-result"><span id="weight-out">—</span></p>
+    <p id="weight-note" class="panel__caption"></p>
+  </section>
+
+  <!-- ===== Cena de Realidade Aumentada ===== -->
+  <a-scene
+    mindar-image="imageTargetSrc: assets/targets/targets.mind; maxTrack: 1; autoStart: false; uiScanning: no; uiLoading: no; filterMinCF: 0.0001; filterBeta: 0.001"
+    color-space="sRGB"
+    renderer="colorManagement: true; physicallyCorrectLights: true"
+    vr-mode-ui="enabled: false"
+    xr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item id="m-terra" src="assets/models/terra.glb"></a-asset-item>
+      <a-asset-item id="m-marte" src="assets/models/marte.glb"></a-asset-item>
+      <a-asset-item id="m-saturno" src="assets/models/saturno.glb"></a-asset-item>
+      <audio id="a-terra" src="assets/audio/terra.mp3" preload="auto" loop></audio>
+      <audio id="a-marte" src="assets/audio/marte.mp3" preload="auto" loop></audio>
+      <audio id="a-saturno" src="assets/audio/saturno.mp3" preload="auto" loop></audio>
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <a-entity light="type: ambient; intensity: 0.9"></a-entity>
+    <a-entity light="type: directional; intensity: 2.2" position="-1 1 1.5"></a-entity>
+
+    <!-- Alvo 0: Terra -->
+    <a-entity mindar-image-target="targetIndex: 0" planet-target="id: terra">
+      <a-entity class="planet-holder" position="0 0.1 0.15" scale="0.22 0.22 0.22" pop-in>
+        <a-entity class="planet" gltf-model="#m-terra" spin="speed: 20"></a-entity>
+        <!-- Lua a orbitar -->
+        <a-entity class="orbit" spin="speed: 45">
+          <a-sphere position="1.6 0 0" radius="0.27" color="#cfcfd6" roughness="1"></a-sphere>
+        </a-entity>
+      </a-entity>
+      <a-entity class="compare" visible="false" position="0.38 -0.32 0.15"></a-entity>
+    </a-entity>
+
+    <!-- Alvo 1: Marte -->
+    <a-entity mindar-image-target="targetIndex: 1" planet-target="id: marte">
+      <a-entity class="planet-holder" position="0 0.1 0.15" scale="0.22 0.22 0.22" pop-in>
+        <a-entity class="planet" gltf-model="#m-marte" spin="speed: 18"></a-entity>
+        <!-- Fobos e Deimos -->
+        <a-entity class="orbit" spin="speed: 80">
+          <a-dodecahedron position="1.35 0.1 0" radius="0.09" color="#8a7a6a"></a-dodecahedron>
+        </a-entity>
+        <a-entity class="orbit" spin="speed: 30">
+          <a-dodecahedron position="1.9 -0.15 0" radius="0.06" color="#a09080"></a-dodecahedron>
+        </a-entity>
+      </a-entity>
+      <a-entity class="compare" visible="false" position="0.38 -0.32 0.15"></a-entity>
+    </a-entity>
+
+    <!-- Alvo 2: Saturno -->
+    <a-entity mindar-image-target="targetIndex: 2" planet-target="id: saturno">
+      <a-entity class="planet-holder" position="0 0.1 0.15" scale="0.14 0.14 0.14" pop-in>
+        <a-entity rotation="25 0 -20">
+          <a-entity class="planet" gltf-model="#m-saturno" spin="speed: 25"></a-entity>
+        </a-entity>
+      </a-entity>
+      <a-entity class="compare" visible="false" position="0.38 -0.32 0.15"></a-entity>
+    </a-entity>
+  </a-scene>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
