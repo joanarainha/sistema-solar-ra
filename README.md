@@ -26,8 +26,8 @@ Três cartões impressos (Terra, Marte e Saturno) parecem simples ilustrações.
 | Modelo 3D GLB | `assets/models/terra.glb`, `marte.glb`, `saturno.glb` (Saturno com anel) |
 | Animações/transformações | Rotação dos planetas, órbita da Lua e de Fobos e Deimos, animação de entrada elástica (`pop-in`), mudança de escala e posição na comparação |
 | 2 ou mais tipos de multimédia | Modelos 3D, **áudio** (som de cada planeta), **texto** (ficha e curiosidade), **imagem** (mapa da superfície) |
-| 3 ou mais interações | 1) Parar/rodar · 2) Ficha informativa · 3) Som on/off · 4) Calculadora "Quanto pesavas lá?" · 5) Escala (comparar tamanhos) |
-| Interface para smartphone | Ecrã inicial com instruções, guia "aponta para um cartão", painel inferior com botões grandes, painéis que se fecham |
+| 3 ou mais interações | 1) Parar/rodar, 2) Dados do planeta, 3) Ouvir o som, 4) Calculadora "Quanto pesavas lá?", 5) Comparar tamanhos |
+| Interface para smartphone | Ecrã inicial com os 3 planetas à escala, visor "aponta para um cartão", barra de ferramentas fixa no fundo com ícones próprios, painéis de dados e de peso |
 | Relação conceptual | Cada cartão mostra o planeta que a RA "abre" em camadas: forma, movimento, som, dados, escala |
 
 ## Estrutura
@@ -58,4 +58,4 @@ ferramentas/          scripts Python usados para gerar texturas, modelos, sons e
 - **Falta:** testar no iPhone (Safari) com os cartões impressos e com diferentes luzes.
 
 ## Créditos
-Texturas, modelos 3D, sons e cartões gerados proceduralmente para este projeto (scripts em `ferramentas/`). Bibliotecas: A-Frame (MIT),MindAR (MIT).
+Texturas, modelos 3D, sons e cartões gerados proceduralmente para este projeto (scripts em `ferramentas/`). Bibliotecas: A-Frame (MIT), MindAR (MIT). Tipos de letra: Bricolage Grotesque e Atkinson Hyperlegible (SIL Open Font License), incluídos em `assets/fonts/`.

@@ -7,7 +7,7 @@
     intro: $('#intro'),
     hint: $('#scan-hint'),
     hud: $('#hud'),
-    hudNum: $('#hud-num'),
+    hudSub: $('#hud-sub'),
     hudTitle: $('#hud-title'),
     info: $('#panel-info'),
     weight: $('#panel-weight'),
@@ -27,6 +27,15 @@
   const show = (el) => el.classList.remove('hidden');
   const hide = (el) => el.classList.add('hidden');
   const btn = (action) => ui.hud.querySelector(`[data-action="${action}"]`);
+  const ICONS = {
+    pause: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>',
+    play: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>',
+    sound: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+    mute: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>'
+  };
+  const setTool = (action, icon, label) => {
+    btn(action).innerHTML = ICONS[icon] + `<span class="tool__label">${label}</span>`;
+  };
 
   /* ---------- 1. Começar (o toque do utilizador desbloqueia câmara e som) ---------- */
   const hintText = ui.hint.querySelector('p');
@@ -38,7 +47,8 @@
     if (!box) {
       box = document.createElement('p');
       box.id = 'start-error';
-      box.style.cssText = 'margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(255,80,80,.18);color:#ffd6d6;line-height:1.45;font-size:14px';
+      box.className = 'intro__error';
+      box.setAttribute('role', 'alert');
       $('#btn-start').after(box);
     }
     box.innerHTML = msg;
@@ -47,22 +57,19 @@
   // Avisos do MindAR: câmara pronta ou erro
   scene.addEventListener('arReady', () => { hintText.textContent = 'Aponta para um cartão'; });
   scene.addEventListener('arError', () => {
-    showError('<strong>A câmara não abriu.</strong><br>' +
-      '• Abre o link no <b>Safari</b> (não dentro do WhatsApp/Instagram).<br>' +
-      '• No Safari, toca em <b>aA</b> (barra do endereço) → <b>Definições do site</b> → <b>Câmara: Permitir</b>.<br>' +
-      '• Fecha o separador, abre de novo e carrega em Começar.');
+    showError('A câmara não abriu. No Safari, toca em aA, na barra do endereço, e em Definições do site. ' +
+      'Põe a câmara em Permitir e volta a carregar em Abrir câmara.');
   });
 
   $('#btn-start').addEventListener('click', async () => {
     // Sem acesso à câmara neste browser (ex.: browser dentro de outra app) ou sem https
     if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      showError('<strong>Este browser não deixa usar a câmara.</strong><br>' +
-        'Copia o link e abre-o diretamente no <b>Safari</b> (ou no Chrome), com <b>https://</b> no início.');
+      showError('Este browser não dá acesso à câmara. Copia o link e abre-o no Safari ou no Chrome.');
       return;
     }
     hide(ui.intro);
     show(ui.hint);
-    hintText.textContent = 'A carregar…';
+    hintText.textContent = 'A carregar os planetas…';
     try {
       // espera que a cena (modelos 3D) acabe de carregar antes de ligar a câmara
       if (!scene.hasLoaded) await new Promise((r) => scene.addEventListener('loaded', r, { once: true }));
@@ -70,7 +77,7 @@
       scene.systems['mindar-image-system'].start();
     } catch (e) {
       console.error(e);
-      showError('<strong>Ocorreu um erro ao iniciar.</strong><br>Recarrega a página e tenta outra vez.<br><small>' + (e && e.message) + '</small>');
+      showError('A experiência não arrancou (' + (e && e.message) + '). Recarrega a página e tenta de novo.');
     }
   });
 
@@ -79,7 +86,7 @@
     const p = PLANETS[id];
     state.current = id;
     state.targetEl = el;
-    ui.hudNum.textContent = p.numero;
+    ui.hudSub.textContent = `${parseInt(p.numero, 10)}.º planeta a contar do Sol`;
     ui.hudTitle.textContent = p.nome;
     ui.hud.style.setProperty('--accent', p.cor);
     ui.info.style.setProperty('--accent', p.cor);
@@ -106,7 +113,7 @@
   function applyRotation() {
     if (!state.targetEl) return;
     state.targetEl.querySelectorAll('[spin]').forEach((e) => e.setAttribute('spin', 'paused', !state.rotating));
-    btn('rotate').innerHTML = state.rotating ? '<span>⏸</span>Parar' : '<span>▶️</span>Rodar';
+    if (state.rotating) setTool('rotate', 'pause', 'Parar'); else setTool('rotate', 'play', 'Rodar');
     btn('rotate').classList.toggle('is-on', !state.rotating);
   }
 
@@ -115,8 +122,8 @@
     const p = PLANETS[state.current];
     $('#info-title').textContent = p.nome;
     $('#info-img').src = p.textura;
-    $('#info-facts').innerHTML = p.factos.map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join('');
-    $('#info-curio').textContent = '💡 ' + p.curiosidade;
+    $('#info-facts').innerHTML = p.factos.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    $('#info-curio').textContent = p.curiosidade;
     hide(ui.weight);
     show(ui.info);
   }
@@ -128,7 +135,7 @@
   function stopSound() {
     document.querySelectorAll('audio.planet-sound').forEach((a) => { a.pause(); });
     state.playing = false;
-    btn('sound').innerHTML = '<span>🔊</span>Som';
+    setTool('sound', 'sound', 'Ouvir');
     btn('sound').classList.remove('is-on');
   }
   function toggleSound() {
@@ -139,7 +146,7 @@
     a.currentTime = 0;
     a.play().catch(console.error);
     state.playing = true;
-    btn('sound').innerHTML = '<span>🔇</span>Parar';
+    setTool('sound', 'mute', 'Silêncio');
     btn('sound').classList.add('is-on');
   }
 
@@ -148,12 +155,12 @@
     const p = PLANETS[state.current];
     if (!p) return;
     const kg = parseFloat(ui.kg.value);
-    if (!kg || kg <= 0) { ui.weightOut.textContent = '—'; return; }
+    if (!kg || kg <= 0) { ui.weightOut.textContent = '–'; ui.weightNote.textContent = 'Escreve o teu peso para fazer a conta.'; return; }
     const res = kg * p.gravidade;
     ui.weightOut.textContent = `${res.toFixed(1).replace('.', ',')} kg`;
     ui.weightNote.textContent = p.gravidade === 1
-      ? 'Na Terra pesas exatamente isto! Experimenta noutro cartão.'
-      : `A gravidade em ${p.nome} é ${String(p.gravidade).replace('.', ',')}× a da Terra.`;
+      ? 'Na Terra, o peso fica igual. Aponta para Marte ou Saturno para comparar.'
+      : `Em ${p.nome}, a gravidade é ${String(p.gravidade).replace('.', ',')} vezes a da Terra.`;
   }
   function openWeight() {
     hide(ui.info);
@@ -194,7 +201,7 @@
         m.setAttribute('scale', `${rOther} ${rOther} ${rOther}`);
         m.setAttribute('spin', 'speed: 20');
         const label = document.createElement('a-text');
-        label.setAttribute('value', other.nome + (id === 'saturno' ? '\n(cabe ~9x no diametro)' : ''));
+        label.setAttribute('value', other.nome + (id === 'saturno' ? '\n9 Terras lado a lado = 1 Saturno' : ''));
         label.setAttribute('align', 'center');
         label.setAttribute('color', '#ffffff');
         label.setAttribute('width', '0.9');

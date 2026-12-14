@@ -6,7 +6,7 @@ window.PLANETS = {
     gravidade: 1,          // em relação à Terra
     raio: 1,               // em raios terrestres
     compararCom: 'marte',  // na Terra comparamos com Marte
-    cor: '#4da6ff',
+    cor: '#2F7FD1',
     textura: 'assets/textures/terra.png',
     som: 'a-terra',
     factos: [
@@ -25,7 +25,7 @@ window.PLANETS = {
     gravidade: 0.38,
     raio: 0.53,
     compararCom: 'terra',
-    cor: '#ff7340',
+    cor: '#C4512B',
     textura: 'assets/textures/marte.png',
     som: 'a-marte',
     factos: [
@@ -44,7 +44,7 @@ window.PLANETS = {
     gravidade: 1.07,
     raio: 9.45,
     compararCom: 'terra',
-    cor: '#ffd173',
+    cor: '#B48A2C',
     textura: 'assets/textures/saturno.png',
     som: 'a-saturno',
     factos: [

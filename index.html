@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>Sistema Solar de Bolso — RA</title>
+  <title>Sistema Solar de Bolso</title>
+  <meta name="theme-color" content="#15213B">
   <link rel="stylesheet" href="css/style.css">
   <script src="libs/aframe.min.js"></script>
   <script src="libs/mindar-image-aframe.prod.js"></script>
@@ -14,58 +15,68 @@
 
   <!-- ===== Ecrã inicial ===== -->
   <section id="intro" class="intro">
-    <div class="intro__box">
-      <p class="intro__eyebrow">Realidade Aumentada</p>
-      <h1>Sistema Solar<br>de Bolso</h1>
-      <p>Aponta a câmara para um dos cartões dos planetas e descobre o que ele esconde.</p>
-      <ol class="intro__steps">
-        <li>Permite o acesso à câmara</li>
-        <li>Aponta para o cartão da Terra, de Marte ou de Saturno</li>
-        <li>Usa os botões para explorar</li>
-      </ol>
-      <button id="btn-start" class="btn btn--big">Começar</button>
+    <div class="intro__inner">
+      <h1 class="intro__title">Sistema Solar de&nbsp;Bolso</h1>
+
+      <!-- Os três planetas à escala real entre si -->
+      <figure class="lineup" aria-label="Terra, Marte e Saturno à mesma escala">
+        <div class="lineup__item"><span class="orb orb--saturno"></span><figcaption>Saturno</figcaption></div>
+        <div class="lineup__item"><span class="orb orb--terra"></span><figcaption>Terra</figcaption></div>
+        <div class="lineup__item"><span class="orb orb--marte"></span><figcaption>Marte</figcaption></div>
+      </figure>
+      <p class="lineup__note">Os três, desenhados à mesma escala.</p>
+
+      <p class="intro__text">Aponta a câmara para um dos cartões para veres o planeta em 3D, ouvires o seu som e descobrires quanto pesarias lá.</p>
+      <button id="btn-start" class="btn-primary">Abrir câmara</button>
+      <p class="intro__small">Precisas dos cartões impressos ou abertos noutro ecrã.</p>
     </div>
   </section>
 
   <!-- ===== Dica enquanto procura ===== -->
   <div id="scan-hint" class="scan-hint hidden">
-    <div class="scan-hint__frame"></div>
+    <div class="scan-hint__frame"><i></i><i></i><i></i><i></i></div>
     <p>Aponta para um cartão</p>
   </div>
 
   <!-- ===== Painel de controlo (aparece quando um cartão é reconhecido) ===== -->
   <section id="hud" class="hud hidden" aria-live="polite">
     <header class="hud__head">
-      <span id="hud-num" class="hud__num">03</span>
-      <h2 id="hud-title">Terra</h2>
+      <span class="hud__dot" aria-hidden="true"></span>
+      <div>
+        <h2 id="hud-title">Terra</h2>
+        <p id="hud-sub" class="hud__sub">3.º planeta a contar do Sol</p>
+      </div>
     </header>
     <div class="hud__buttons">
-      <button class="btn" data-action="rotate"><span>⏸</span>Rodar</button>
-      <button class="btn" data-action="info"><span>ℹ️</span>Ficha</button>
-      <button class="btn" data-action="sound"><span>🔊</span>Som</button>
-      <button class="btn" data-action="weight"><span>⚖️</span>Peso</button>
-      <button class="btn" data-action="compare"><span>📏</span>Escala</button>
+      <button class="tool" data-action="rotate"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span class="tool__label">Parar</span></button>
+      <button class="tool" data-action="info"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span class="tool__label">Dados</span></button>
+      <button class="tool" data-action="sound"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span class="tool__label">Ouvir</span></button>
+      <button class="tool" data-action="weight"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></svg><span class="tool__label">Peso</span></button>
+      <button class="tool" data-action="compare"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="13" r="6.5"/><circle cx="19" cy="16" r="3"/></svg><span class="tool__label">Comparar</span></button>
     </div>
   </section>
 
-  <!-- ===== Ficha do planeta ===== -->
-  <section id="panel-info" class="panel hidden">
-    <button class="panel__close" data-close>✕</button>
-    <h3 id="info-title">Terra</h3>
-    <img id="info-img" class="panel__img" alt="Mapa da superfície do planeta">
-    <p class="panel__caption">Mapa da superfície (projeção planificada)</p>
-    <ul id="info-facts" class="facts"></ul>
+  <!-- ===== Dados do planeta ===== -->
+  <section id="panel-info" class="panel hidden" aria-labelledby="info-title">
+    <button class="panel__close" data-close>Fechar</button>
+    <h3 id="info-title" class="panel__title">Terra</h3>
+    <figure class="map">
+      <img id="info-img" alt="Mapa da superfície do planeta">
+      <figcaption>Mapa da superfície, planificado</figcaption>
+    </figure>
+    <dl id="info-facts" class="facts"></dl>
     <p id="info-curio" class="curio"></p>
   </section>
 
   <!-- ===== Calculadora de peso ===== -->
-  <section id="panel-weight" class="panel hidden">
-    <button class="panel__close" data-close>✕</button>
-    <h3>Quanto pesavas lá?</h3>
-    <label for="kg">O teu peso na Terra (kg)</label>
-    <input id="kg" type="number" inputmode="decimal" min="1" max="300" value="55">
-    <p class="weight-result"><span id="weight-out">—</span></p>
-    <p id="weight-note" class="panel__caption"></p>
+  <section id="panel-weight" class="panel hidden" aria-labelledby="weight-title">
+    <button class="panel__close" data-close>Fechar</button>
+    <h3 id="weight-title" class="panel__title">Quanto pesavas lá?</h3>
+    <label class="field" for="kg">O teu peso na Terra, em kg
+      <input id="kg" type="number" inputmode="decimal" min="1" max="300" value="55">
+    </label>
+    <p class="weight-result" id="weight-out">–</p>
+    <p id="weight-note" class="weight-note"></p>
   </section>
 
   <!-- ===== Sons (fora da cena: no iPhone o áudio só carrega depois de um toque) ===== -->
