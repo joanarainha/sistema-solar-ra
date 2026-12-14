@@ -34,27 +34,42 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ===== Ecrã inicial ===== */
 .intro {
   position: fixed; inset: 0; z-index: 30;
-  overflow-y: auto;
-  background: var(--noite);
+  overflow-x: hidden; overflow-y: auto;
   color: var(--giz);
-  display: flex; align-items: center;
-  padding: 32px 24px calc(32px + env(safe-area-inset-bottom));
-}
-.intro__inner { width: 100%; max-width: 420px; margin: 0 auto; }
-.intro__title {
-  font-family: var(--display); font-weight: 800;
-  font-size: clamp(44px, 13vw, 64px); line-height: .92; letter-spacing: -.02em;
+  background-color: var(--noite);
+  /* algumas estrelas fixas, desenhadas só com CSS */
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 8%, #cfd8ea 50%, transparent 51%),
+    radial-gradient(1px 1px at 44% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 8% 44%, #cfd8ea 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 58%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 62%, #cfd8ea 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 70% 74%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 36% 86%, #cfd8ea 50%, transparent 51%),
+    radial-gradient(1px 1px at 84% 92%, #fff 50%, transparent 51%);
+  display: flex; flex-direction: column;
 }
 
-/* Fila de planetas à escala: diâmetros reais Saturno 116 460 km, Terra 12 742 km, Marte 6 779 km */
-.lineup {
-  --s: min(40vw, 170px);           /* diâmetro de Saturno */
-  display: flex; align-items: flex-end; gap: 22px;
-  margin: 36px 0 10px;
-  padding-left: calc(var(--s) * .3);
+/* Saturno grande, a sair pela direita; Terra e Marte pequenos, à mesma escala
+   (diâmetros reais: Saturno 116 460 km, Terra 12 742 km, Marte 6 779 km) */
+.sky {
+  --s: min(92vw, 380px);
+  position: relative; flex: none;
+  height: calc(var(--s) * 1.08);
+  margin-top: env(safe-area-inset-top);
 }
-.lineup__item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.lineup figcaption { font-size: 13px; color: #A9B4CA; }
+.sky .orb--saturno { position: absolute; top: calc(var(--s) * .04); right: calc(var(--s) * -.3); }
+.sky__small {
+  position: absolute; left: 24px; bottom: 34px;
+  display: flex; align-items: flex-end; gap: 18px;
+}
+.sky__planet { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: #B9C3D6; }
+.sky figcaption {
+  position: absolute; left: 24px; bottom: 6px;
+  font-size: 13px; color: #8E9AB2;
+}
+
 .orb {
   display: block; border-radius: 50%;
   background-size: 200% 100%; background-position: 30% 50%;
@@ -62,22 +77,30 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: relative;
 }
 .orb--saturno { width: var(--s); height: var(--s); background-image: url("../assets/textures/saturno.png"); font-size: calc(var(--s) / 5); }
-.orb--terra   { width: calc(var(--s) * 0.1094); height: calc(var(--s) * 0.1094); background-image: url("../assets/textures/terra.png"); }
-.orb--marte   { width: calc(var(--s) * 0.0582); height: calc(var(--s) * 0.0582); background-image: url("../assets/textures/marte.png"); }
+.orb--terra   { width: calc(var(--s) * 0.1094); height: calc(var(--s) * 0.1094); background-image: url("../assets/textures/terra.png"); font-size: 8px; }
+.orb--marte   { width: calc(var(--s) * 0.0582); height: calc(var(--s) * 0.0582); background-image: url("../assets/textures/marte.png"); font-size: 5px; }
 .orb--saturno::after {           /* anel */
   content: ""; position: absolute; left: -30%; right: -30%; top: 38%; height: 24%;
   border-radius: 50%;
-  border: calc(var(--s) * .045) solid rgba(214, 192, 142, .85);
+  border: calc(var(--s) * .04) solid rgba(214, 192, 142, .85);
   border-top-color: transparent;
-  transform: rotate(-14deg);
+  transform: rotate(16deg);
 }
-.lineup__note { font-size: 13px; color: #A9B4CA; margin-bottom: 28px; }
 
-.intro__text { font-size: 17px; line-height: 1.5; color: #D5DCE8; max-width: 34ch; }
+.intro__inner {
+  width: 100%; max-width: 460px;
+  padding: 8px 24px calc(28px + env(safe-area-inset-bottom));
+  margin-top: auto;
+}
+.intro__title {
+  font-family: var(--display); font-weight: 800;
+  font-size: clamp(52px, 16vw, 80px); line-height: .9; letter-spacing: -.03em;
+}
+.intro__text { font-size: 17px; line-height: 1.5; color: #D5DCE8; max-width: 34ch; margin-top: 18px; }
 .btn-primary {
-  display: block; width: 100%; margin-top: 28px;
+  display: block; width: 100%; margin-top: 26px;
   padding: 17px 20px; border-radius: 12px;
-  background: var(--giz); color: var(--noite);
+  background: #F2C96B; color: var(--noite);
   font-family: var(--display); font-weight: 600; font-size: 19px;
   transition: transform .12s;
 }
