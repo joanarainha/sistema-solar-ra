@@ -3,29 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>Sistema Solar de Bolso</title>
+  <title>Sistema Solar</title>
   <meta name="theme-color" content="#15213B">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
   <script src="libs/aframe.min.js"></script>
   <script src="libs/mindar-image-aframe.prod.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/components.js"></script>
+  <script src="js/data.js?v=3"></script>
+  <script src="js/components.js?v=3"></script>
 </head>
 <body>
 
   <!-- ===== Ecrã inicial ===== -->
   <section id="intro" class="intro">
+    <!-- Os três planetas à escala real entre si -->
+    <figure class="sky" aria-label="Saturno, Terra e Marte desenhados à mesma escala">
+      <span class="orb orb--saturno"></span>
+      <span class="sky__small">
+        <span class="sky__planet"><span class="orb orb--terra"></span>Terra</span>
+        <span class="sky__planet"><span class="orb orb--marte"></span>Marte</span>
+      </span>
+      <figcaption>Saturno, Terra e Marte, à mesma escala.</figcaption>
+    </figure>
+
     <div class="intro__inner">
-      <h1 class="intro__title">Sistema Solar de&nbsp;Bolso</h1>
-
-      <!-- Os três planetas à escala real entre si -->
-      <figure class="lineup" aria-label="Terra, Marte e Saturno à mesma escala">
-        <div class="lineup__item"><span class="orb orb--saturno"></span><figcaption>Saturno</figcaption></div>
-        <div class="lineup__item"><span class="orb orb--terra"></span><figcaption>Terra</figcaption></div>
-        <div class="lineup__item"><span class="orb orb--marte"></span><figcaption>Marte</figcaption></div>
-      </figure>
-      <p class="lineup__note">Os três, desenhados à mesma escala.</p>
-
+      <h1 class="intro__title">Sistema Solar</h1>
       <p class="intro__text">Aponta a câmara para um dos cartões para veres o planeta em 3D, ouvires o seu som e descobrires quanto pesarias lá.</p>
       <button id="btn-start" class="btn-primary">Abrir câmara</button>
       <p class="intro__small">Precisas dos cartões impressos ou abertos noutro ecrã.</p>
@@ -141,6 +142,6 @@
     </a-entity>
   </a-scene>
 
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
