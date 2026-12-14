@@ -58,4 +58,4 @@ ferramentas/          scripts Python usados para gerar texturas, modelos, sons e
 - **Falta:** testar no iPhone (Safari) com os cartões impressos e com diferentes luzes.
 
 ## Créditos
-Texturas, modelos 3D, sons e cartões gerados proceduralmente para este projeto (scripts em `ferramentas/`). Bibliotecas: A-Frame (MIT), MindAR (MIT).
+Texturas, modelos 3D, sons e cartões gerados proceduralmente para este projeto (scripts em `ferramentas/`). Bibliotecas: A-Frame (MIT),MindAR (MIT).
