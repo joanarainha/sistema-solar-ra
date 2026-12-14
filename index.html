@@ -68,6 +68,11 @@
     <p id="weight-note" class="panel__caption"></p>
   </section>
 
+  <!-- ===== Sons (fora da cena: no iPhone o áudio só carrega depois de um toque) ===== -->
+  <audio id="a-terra" class="planet-sound" src="assets/audio/terra.mp3" preload="none" loop playsinline></audio>
+  <audio id="a-marte" class="planet-sound" src="assets/audio/marte.mp3" preload="none" loop playsinline></audio>
+  <audio id="a-saturno" class="planet-sound" src="assets/audio/saturno.mp3" preload="none" loop playsinline></audio>
+
   <!-- ===== Cena de Realidade Aumentada ===== -->
   <a-scene
     mindar-image="imageTargetSrc: assets/targets/targets.mind; maxTrack: 1; autoStart: false; uiScanning: no; uiLoading: no; filterMinCF: 0.0001; filterBeta: 0.001"
@@ -77,13 +82,10 @@
     xr-mode-ui="enabled: false"
     device-orientation-permission-ui="enabled: false">
 
-    <a-assets>
+    <a-assets timeout="8000">
       <a-asset-item id="m-terra" src="assets/models/terra.glb"></a-asset-item>
       <a-asset-item id="m-marte" src="assets/models/marte.glb"></a-asset-item>
       <a-asset-item id="m-saturno" src="assets/models/saturno.glb"></a-asset-item>
-      <audio id="a-terra" src="assets/audio/terra.mp3" preload="auto" loop></audio>
-      <audio id="a-marte" src="assets/audio/marte.mp3" preload="auto" loop></audio>
-      <audio id="a-saturno" src="assets/audio/saturno.mp3" preload="auto" loop></audio>
     </a-assets>
 
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
